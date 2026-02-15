@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="日本人旅行者に贈るバリ島観光ガイド。自然、文化、ビーチ、アクティビティを一挙ご紹介。日本語対応のチャーター車とガイド付きツアーで、快適なバリ旅行を！">
+    <title>Discover Beautiful Bali｜日本人旅行者向けバリ島観光ガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00b4d8',
+                        secondary: '#ff9e00',
+                        accent: '#2a9d8f'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2300b4d8"/><circle cx="20" cy="20" r="5" fill="%23ffffff" opacity="0.3"/><circle cx="80" cy="80" r="10" fill="%23ffffff" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .nav-link:hover {
+            color: #00b4d8;
+        }
+        .mobile-menu {
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.active .line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active .line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active .line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        .hamburger .line {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-umbrella-beach text-primary text-2xl mr-2"></i>
+                <span class="font-bold text-xl">Discover Bali</span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <button onclick="scrollToSection('about')" class="nav-link font-medium">バリ島について</button>
+                <button onclick="scrollToSection('destinations')" class="nav-link font-medium">おすすめスポット</button>
+                <button onclick="scrollToSection('activities')" class="nav-link font-medium">アクティビティ</button>
+                <button onclick="scrollToSection('cta')" class="nav-link font-medium">ツアー予約</button>
+            </nav>
+            <button class="md:hidden text-gray-600 hamburger" id="hamburger">
+                <div class="line w-6 h-0.5 bg-gray-600 mb-1.5"></div>
+                <div class="line w-6 h-0.5 bg-gray-600 mb-1.5"></div>
+                <div class="line w-6 h-0.5 bg-gray-600"></div>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden mobile-menu bg-white absolute left-0 right-0 shadow-lg hidden" id="mobileMenu">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <button onclick="scrollToSection('about'); toggleMobileMenu()" class="nav-link font-medium py-2">バリ島について</button>
+                <button onclick="scrollToSection('destinations'); toggleMobileMenu()" class="nav-link font-medium py-2">おすすめスポット</button>
+                <button onclick="scrollToSection('activities'); toggleMobileMenu()" class="nav-link font-medium py-2">アクティビティ</button>
+                <button onclick="scrollToSection('cta'); toggleMobileMenu()" class="nav-link font-medium py-2">ツアー予約</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-white mt-16">
+        <div class="text-center px-4 fade-in">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeIn">魅力的なバリ島へようこそ</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">自然と文化が融合する楽園。日本人旅行者のための完全ガイド</p>
+            <div class="space-y-4 md:space-y-0 md:space-x-4">
+                <button onclick="scrollToSection('about')" class="bg-primary hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                    バリ島を知る
+                </button>
+                <button onclick="window.location.href='https://www.yasuitour.com'" class="border-2 border-white text-white hover:bg-white hover:text-gray-800 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                    日本語対応ツアー
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Bali -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">バリ島とは？自然と文化が融合する楽園</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="md:w-1/2">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmAZcdW7nqdCN-Ka1dDdLG1k-RbnGI48uGJA&s" alt="Bali Landscape" class="rounded-xl shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4">バリ島の魅力</h3>
+                    <p class="mb-4 text-lg">バリ島はインドネシアの東部にある美しい島国で、豊かな自然と独自の文化が調和した秘境です。砂浜、山々、熱帯の森、そして伝統的な神社や寺院が見所です。</p>
+                    <p class="mb-4 text-lg">日本との時差がわずかで、アクセスも容易です。多くの日本人旅行者が訪れる理由の一つは、この島の心の安らぎや自然の美しさです。</p>
+                    <p class="mb-4 text-lg">自然と文化が融合し、旅行者にとっての理想の目的地となっています。また、日本語が話せるガイド付きツアーによって、安心して旅を楽しむことができます。</p>
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-2">バリ島の特徴</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>多様な地形と自然の景色</li>
+                            <li>豊かな文化と宗教的要素</li>
+                            <li>世界有数のビーチとアクティビティ</li>
+                            <li>日本語対応の観光サービス</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section id="destinations" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">人気の観光地</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden feature-card transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">ウブド</h3>
+                        <p class="mb-3">伝統的な文化と自然を体感できる場所。ライステラス、アートギャラリー、農村の風景が魅力です。</p>
+                        <button onclick="window.location.href='#'" class="text-primary font-medium hover:underline">詳細を見る</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden feature-card transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">セミニャク</h3>
+                        <p class="mb-3">海沿いのリゾートエリア。高級レストラン、ショップ、美しいビーチで、豪華な休暇を過ごせます。</p>
+                        <button onclick="window.location.href='#'" class="text-primary font-medium hover:underline">詳細を見る</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden feature-card transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">ウルワト</h3>
+                        <p class="mb-3">絶景のビーチと有名な神殿で、夕焼けの景色が素晴らしい観光地です。アクティビティも充実しています。</p>
+                        <button onclick="window.location.href='#'" class="text-primary font-medium hover:underline">詳細を見る</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities -->
+    <section id="activities" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">バリ島のアクティビティ</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gray-50 p-6 rounded-lg text-center hover:shadow-md transition">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-water"></i></div>
+                    <h3 class="text-lg font-bold mb-2">シュノーケリング</h3>
+                    <p>美しい海底の生態系を体験できます。魚の群れやサンゴ礁が見られます。</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg text-center hover:shadow-md transition">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-mountain"></i></div>
+                    <h3 class="text-lg font-bold mb-2">ラフティング</h3>
+                    <p>川を流れて降りる冒険体験。刺激と自然の美しさが融合します。</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg text-center hover:shadow-md transition">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-car"></i></div>
+                    <h3 class="text-lg font-bold mb-2">ATVツアー</h3>
+                    <p>山や砂漠を走るATVで、独特の景色を満喫できます。</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg text-center hover:shadow-md transition">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-dragon"></i></div>
+                    <h3 class="text-lg font-bold mb-2">バーベキュー</h3>
+                    <p>海辺や山の下で、地元の食材を使ってのBBQ体験が楽しめます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Travel With Guide -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">日本語対応ガイド付きツアーで安心して旅</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-10">日本語を話す専門のガイドがついてきてくれるので、心配なく快適な旅行が楽しめます。</p>
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8 text-gray-800">
+                <h3 class="text-2xl font-bold mb-6">日本語対応ガイド付きツアーのメリット</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 border-l-4 border-primary">
+                        <h4 class="font-bold text-lg mb-2">言葉の壁がなくなる</h4>
+                        <p>日本語での説明で、情報が正確に伝えられ、混乱がありません。</p>
+                    </div>
+                    <div class="p-4 border-l-4 border-primary">
+                        <h4 class="font-bold text-lg mb-2">安全に旅行できる</h4>
+                        <p>現地の知識と経験により、危険を回避し安心して過ごせます。</p>
+                    </div>
+                    <div class="p-4 border-l-4 border-primary">
+                        <h4 class="font-bold text-lg mb-2">地元の魅力が伝わる</h4>
+                        <p>一般的なガイドではなく、地元の出来事や伝統を知ることができます。</p>
+                    </div>
+                    <div class="p-4 border-l-4 border-primary">
+                        <h4 class="font-bold text-lg mb-2">時間と費用の節約</h4>
+                        <p>ガイド付きで効率よく観光できるため、時間を節約できます。</p>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <button onclick="window.location.href='https://www.yasuitour.com'" class="bg-primary hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                        日本語対応バリ島チャーターカー
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Preview Grid -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">記事一覧</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">バリ島の美しいビーチ完全ガイド</h3>
+                        <p class="mb-4">ビーチの魅力とアクセス方法、おすすめのスポットをご紹介します。</p>
+                        <button onclick="window.location.href='#'" class="text-primary font-medium hover:underline">続きを読む</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">ウブドで体験するバリ文化とライステラス</h3>
+                        <p class="mb-4">伝統的な文化と現代アートの融合を体験できる場所です。</p>
+                        <button onclick="window.location.href='#'" class="text-primary font-medium hover:underline">続きを読む</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">バリ島アクティビティ特集</h3>
+                        <p class="mb-4">ラフティング、ATV、シュノーケリングなどのアクティビティの詳細を解説します。</p>
+                        <button onclick="window.location.href='#'" class="text-primary font-medium hover:underline">続きを読む</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-20 bg-gradient-to-r from-secondary to-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">あなたのバリ旅行をサポートします</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-10">日本語対応のチャーター車とガイド付きツアーで、快適で安心な旅を楽しんでください。</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="window.location.href='https://www.yasuitour.com'" class="bg-white text-primary hover:bg-gray-100 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                    日本語対応バリ島チャーターカー
+                </button>
+                <button onclick="window.location.href='https://www.yasuitour.com'" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                    バリ島日本語ガイド付きツアー
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Discover Bali</h3>
+                    <p class="mb-4">日本人旅行者を対象としたバリ島観光ガイドです。自然、文化、ビーチ、アクティビティを一挙ご紹介。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-primary"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white hover:text-primary"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white hover:text-primary"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">リンク</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="scrollToSection('about')" class="hover:text-primary">バリ島について</button></li>
+                        <li><button onclick="scrollToSection('destinations')" class="hover:text-primary">おすすめスポット</button></li>
+                        <li><button onclick="scrollToSection('activities')" class="hover:text-primary">アクティビティ</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">記事</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="window.location.href='#'" class="hover:text-primary">ビーチガイド</button></li>
+                        <li><button onclick="window.location.href='#'" class="hover:text-primary">文化体験</button></li>
+                        <li><button onclick="window.location.href='#'" class="hover:text-primary">アクティビティ</button></li>
+                        <li><button onclick="window.location.href='#'" class="hover:text-primary">おすすめコース</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">お問い合わせ</h4>
+                    <p class="mb-2">メール：yasuitour@gmail.com</p>
+                    <p class="mb-2">ラインID：yasuitour</p>
+                    <p>住所：Denpasar - Bali - Indonesia</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 Discover Bali. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "バリ島の観光はいつが最適ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "バリ島は年中を通じて観光できますが、乾燥期である5月から10月が最も人気があります。雨季は11月から4月ですが、この時期も魅力的な景色を楽しめます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日本人旅行者向けのガイド付きツアーはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、日本語を話すガイドがついたツアーを提供しています。安心して快適な旅行が楽しめます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "バリ島でおすすめのビーチはどこですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "セミニャク、ウルワト、ヌサデッサなど、それぞれに異なる魅力があります。海の清潔さやアクティビティが人気です。"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            hamburger.classList.toggle('active');
+        }
+
+        hamburger.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = document.querySelector('header').contains(event.target);
+            if (!isClickInsideNav && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                hamburger.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
